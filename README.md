@@ -1,5 +1,3 @@
-# data-portfolio
-Portafolio de proyectos de datos: SQL, Python, ETL, automatización y BI.
 # Erimar Rodriguez — Data Portfolio
 
 Senior Data Analyst en Madrid, especializada en SQL, ETL, automatización con Python y reporting para la toma de decisiones.
