@@ -8,7 +8,8 @@
 <meta property="og:title" content="Erimar Rodriguez · Senior Data Analyst">
 <meta property="og:description" content="SQL Server, Python, ETL y automatización de reporting financiero en Madrid.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="diagrama-automatizacion.png">
+<meta property="og:url" content="https://erimar-rodriguez.github.io/">
+<meta property="og:image" content="https://erimar-rodriguez.github.io/foto-erimar.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234A3F3F'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='%23E8D5D3' text-anchor='middle'%3EER%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Jost:wght@400;500;700&display=swap">
 <style>
@@ -79,6 +80,15 @@ section h2 { font-size: clamp(1.7rem, 5vw, 2.4rem); margin-bottom: 22px; color: 
 .herramientas span { padding: 8px 16px; background: var(--tarjeta); border: 1px solid var(--rosa); border-radius: 10px; }
 .herramientas span.oculto { display: none; }
 
+/* FORMULARIO */
+.form { max-width: 560px; display: grid; gap: 16px; }
+.form label { display: grid; gap: 6px; font-size: .9rem; color: var(--malva-texto); font-weight: 500; }
+.form input, .form textarea { font-family: inherit; font-size: 1rem; font-weight: 400; color: var(--topo); background: var(--tarjeta); border: 1px solid var(--rosa); border-radius: 12px; padding: 12px 14px; min-height: 44px; width: 100%; transition: border-color .2s; }
+.form input:focus, .form textarea:focus { outline: 2px solid var(--malva); outline-offset: 1px; border-color: var(--malva); }
+.form textarea { resize: vertical; }
+.form .nota { font-size: .8rem; opacity: .75; }
+button.btn { font-family: inherit; font-size: 1rem; cursor: pointer; background: transparent; }
+
 footer { border-top: 1px solid var(--rosa); padding: 32px 0; font-size: .9rem; opacity: .8; }
 
 .reveal { opacity: 0; transform: translateY(16px); transition: .5s; }
@@ -102,6 +112,7 @@ footer { border-top: 1px solid var(--rosa); padding: 32px 0; font-size: .9rem; o
 
 <header class="hero" id="inicio">
   <div class="wrap">
+    <img src="foto-erimar.jpg" alt="Erimar Rodriguez, Senior Data Analyst" style="display:block;width:190px;height:230px;object-fit:cover;object-position:center top;border-radius:24px;border:4px solid #fff;box-shadow:0 14px 34px rgba(74,63,63,.22);margin-bottom:22px">
     <small>Data · ETL · BI</small>
     <h1>Erimar <b>Rodriguez</b></h1>
     <p>Senior Data Analyst en Madrid, especializada en automatización y reporting financiero. Convierto procesos manuales en flujos de datos fiables con SQL Server, Python y ETL.</p>
@@ -153,7 +164,7 @@ footer { border-top: 1px solid var(--rosa); padding: 32px 0; font-size: .9rem; o
         <li>Revisión humana, visto bueno y envío a cada departamento.</li>
       </ol>
       <figure style="margin-top:20px">
-        <img src="diagrama-automatizacion.png" alt="Diagrama antes, proceso automatizado y después" style="width:100%;border-radius:14px;border:1px solid var(--rosa)">
+        <img src="diagrama-automatizacion.png" alt="Diagrama del patrón de automatización: de Excel, correos, descargas y copiar/pegar a un flujo con Python, SQL y reporting, que entrega reportes, alertas y tiempo para analizar" style="width:100%;border-radius:14px;border:1px solid var(--rosa)">
         <figcaption style="font-size:.85rem;opacity:.75;margin-top:8px">Patrón de automatización: del proceso manual al flujo validado, con revisión humana final.</figcaption>
       </figure>
 
@@ -219,7 +230,7 @@ footer { border-top: 1px solid var(--rosa); padding: 32px 0; font-size: .9rem; o
       <span data-c="automatizacion">Pentaho / Spoon</span>
       <span data-c="automatizacion">Programador de tareas de Windows</span>
       <span data-c="bi">Power BI: gestión y actualización de dashboards</span>
-      <span data-c="bi">Tableau</span>
+      <span data-c="bi">Tableau (formación)</span>
       <span data-c="bi">Excel avanzado: Power Query y macros</span>
       <span data-c="bi">Reporting financiero y operativo</span>
       <span data-c="automatizacion">Automatización con apoyo de IA</span>
@@ -230,10 +241,25 @@ footer { border-top: 1px solid var(--rosa); padding: 32px 0; font-size: .9rem; o
   <section id="contacto" class="reveal">
     <h2>Hablemos de <b>datos</b></h2>
     <p style="margin-bottom:20px">Estoy abierta a oportunidades como analista de datos en Madrid, en modalidad presencial o híbrida.</p>
-    <div class="acciones" style="margin-top:0">
-      <a class="btn principal" href="mailto:erimarr285@gmail.com">Escríbeme</a>
-      <a class="btn" href="https://www.linkedin.com/in/erimar-rodriguez">LinkedIn</a>
-    </div>
+    <!-- FORMULARIO: los datos se envían por WhatsApp o por correo (ver script al final) -->
+    <form id="form-contacto" class="form" autocomplete="on">
+      <label>Nombre
+        <input type="text" name="nombre" required maxlength="80" autocomplete="name">
+      </label>
+      <label>Tu correo o teléfono, para que pueda responderte
+        <input type="text" name="contacto" required maxlength="120" autocomplete="email">
+      </label>
+      <label>Mensaje
+        <textarea name="mensaje" rows="5" required maxlength="1000"></textarea>
+      </label>
+      <div class="acciones" style="margin-top:4px">
+        <button type="button" class="btn principal" id="btn-wa">Enviar por WhatsApp</button>
+        <button type="button" class="btn" id="btn-mail">Enviar por correo</button>
+        <a class="btn" href="https://www.linkedin.com/in/erimar-rodriguez">LinkedIn</a>
+        <a class="btn" href="https://github.com/erimar-rodriguez">GitHub</a>
+      </div>
+      <p class="nota">Al pulsar se abre WhatsApp o tu app de correo con el mensaje ya escrito; solo tienes que darle a enviar.</p>
+    </form>
   </section>
 </main>
 
@@ -262,6 +288,21 @@ document.querySelectorAll('.filtros button').forEach(b => b.addEventListener('cl
   document.querySelectorAll('.herramientas span').forEach(s =>
     s.classList.toggle('oculto', b.dataset.f !== 'todas' && s.dataset.c !== b.dataset.f));
 }));
+
+// Formulario de contacto: abre WhatsApp o el correo con el mensaje escrito
+const MI_WHATSAPP = '34683344982';        // EDITA: tu número con prefijo, sin + ni espacios
+const MI_CORREO   = 'erimarr285@gmail.com'; // EDITA: tu correo
+function datosForm() {
+  const f = document.getElementById('form-contacto');
+  if (!f.reportValidity()) return null;
+  const d = new FormData(f);
+  return { n: d.get('nombre').trim(), c: d.get('contacto').trim(), m: d.get('mensaje').trim() };
+}
+function textoMensaje(d) { return 'Hola Erimar, soy ' + d.n + '.\n\n' + d.m + '\n\nMi contacto: ' + d.c; }
+function urlWhatsApp(d) { return 'https://wa.me/' + MI_WHATSAPP + '?text=' + encodeURIComponent(textoMensaje(d)); }
+function urlCorreo(d) { return 'mailto:' + MI_CORREO + '?subject=' + encodeURIComponent('Contacto desde tu portafolio: ' + d.n) + '&body=' + encodeURIComponent(textoMensaje(d)); }
+document.getElementById('btn-wa').addEventListener('click', () => { const d = datosForm(); if (d) window.open(urlWhatsApp(d), '_blank', 'noopener'); });
+document.getElementById('btn-mail').addEventListener('click', () => { const d = datosForm(); if (d) window.location.href = urlCorreo(d); });
 </script>
 </body>
 </html>
