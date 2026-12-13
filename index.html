@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erimar Rodriguez · Data Analyst</title>
+<meta name="description" content="Portafolio de Erimar Rodriguez, Senior Data Analyst en Madrid: SQL, Python, ETL y automatización de reportes.">
+<meta property="og:title" content="Erimar Rodriguez · Senior Data Analyst">
+<meta property="og:description" content="SQL Server, Python, ETL y automatización de reporting financiero en Madrid.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="diagrama-automatizacion.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234A3F3F'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='%23E8D5D3' text-anchor='middle'%3EER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Jost:wght@400;500;700&display=swap">
+<style>
+/* PALETA (Muse): cambia aquí los colores de toda la página */
+:root {
+  --topo: #4A3F3F;          /* Topo profundo: encabezado, nombre y texto */
+  --malva: #A06767;         /* Malva oscuro: títulos y líneas */
+  --malva-texto: #8F5656;   /* Malva un poco más oscuro para texto pequeño */
+  --rosa: #E8D5D3;          /* Rosa empolvado: acentos */
+  --rosa-suave: #F4EAE8;    /* Rosa muy claro para fondos de detalle */
+  --blanco: #FBF7F5;        /* Blanco cálido: fondo */
+  --tarjeta: #FFFFFF;
+  --degradado: linear-gradient(130deg, #4A3F3F 0%, #6E4F51 55%, #A06767 100%);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--blanco); color: var(--topo); font-family: 'Inter', sans-serif; line-height: 1.6; }
+h1, h2, h3 { font-family: 'Jost', sans-serif; font-weight: 400; line-height: 1.15; }
+h1 b, h2 b { font-weight: 700; }
+a { color: inherit; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+/* NAV */
+nav { position: sticky; top: 0; z-index: 10; background: rgba(251,247,245,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rosa); }
+nav .wrap { display: flex; gap: 4px; overflow-x: auto; }
+nav a { text-decoration: none; padding: 13px 14px; min-height: 44px; font-size: .9rem; color: var(--topo); opacity: .75; white-space: nowrap; transition: color .2s, opacity .2s; }
+nav a:hover, nav a.active { color: var(--malva-texto); opacity: 1; }
+
+/* PORTADA */
+.hero { background: radial-gradient(circle at 88% 15%, rgba(232,213,211,.22), transparent 42%), var(--degradado); color: var(--rosa); padding: 84px 0 72px; }
+.hero small { letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; color: var(--rosa); }
+.hero h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); margin: 12px 0 14px; color: #fff; }
+.hero p { max-width: 560px; font-size: 1.05rem; color: #fff; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; text-decoration: none; font-weight: 500; transition: transform .2s, border-color .2s; border: 1px solid rgba(255,255,255,.55); color: #fff; }
+.btn:hover { transform: translateY(-4px); }
+.btn.principal { background: var(--rosa); color: var(--topo); border-color: var(--rosa); }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+section .btn { color: var(--topo); border-color: var(--malva); }
+section .btn.principal { background: var(--malva); color: #fff; border-color: var(--malva); }
+
+/* SECCIONES */
+section { padding: 64px 0; }
+section h2 { font-size: clamp(1.7rem, 5vw, 2.4rem); margin-bottom: 22px; color: var(--malva); }
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-top: 8px; }
+.cifra { background: var(--tarjeta); border: 1px solid var(--rosa); border-radius: 14px; padding: 18px; }
+.cifra strong { display: block; font-family: 'Jost', sans-serif; font-size: 2rem; font-weight: 700; color: var(--malva); font-variant-numeric: tabular-nums; }
+.cifra span { font-size: .85rem; opacity: .8; }
+
+.tarjeta { background: var(--tarjeta); border: 1px solid var(--rosa); border-radius: 16px; padding: 24px; transition: transform .2s, border-color .2s; }
+.tarjeta + .tarjeta { margin-top: 16px; }
+.tarjeta:hover { transform: translateY(-4px); border-color: var(--malva); }
+.tarjeta h3 { font-size: 1.5rem; margin-bottom: 14px; color: var(--topo); }
+.tarjeta h4 { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--malva-texto); margin: 16px 0 4px; font-weight: 500; }
+.etiquetas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.etiqueta { font-size: .8rem; padding: 4px 12px; background: var(--rosa-suave); border: 1px solid var(--rosa); border-radius: 999px; }
+.estado { display: inline-block; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; padding: 3px 12px; border-radius: 999px; background: var(--rosa); color: var(--topo); margin-bottom: 10px; }
+
+/* FLUJOGRAMA */
+.flujo { list-style: none; padding: 0; margin-top: 20px; display: grid; gap: 10px; counter-reset: paso; }
+.flujo li { counter-increment: paso; background: var(--rosa-suave); border-left: 3px solid var(--malva); border-radius: 8px; padding: 12px 16px 12px 52px; position: relative; }
+.flujo li::before { content: counter(paso); position: absolute; left: 16px; top: 12px; font-family: 'Jost', sans-serif; font-weight: 700; color: var(--malva-texto); }
+
+/* HERRAMIENTAS */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.filtros button { min-height: 44px; padding: 0 18px; border-radius: 999px; background: transparent; color: var(--topo); border: 1px solid var(--malva); font: inherit; cursor: pointer; transition: .2s; }
+.filtros button.activo { background: var(--malva); color: #fff; }
+.herramientas { display: flex; flex-wrap: wrap; gap: 10px; }
+.herramientas span { padding: 8px 16px; background: var(--tarjeta); border: 1px solid var(--rosa); border-radius: 10px; }
+.herramientas span.oculto { display: none; }
+
+footer { border-top: 1px solid var(--rosa); padding: 32px 0; font-size: .9rem; opacity: .8; }
+
+.reveal { opacity: 0; transform: translateY(16px); transition: .5s; }
+.reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } .btn, .tarjeta { transition: none; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#inicio">Inicio</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#formacion">En formación</a>
+    <a href="#herramientas">Herramientas</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <small>Data · ETL · BI</small>
+    <h1>Erimar <b>Rodriguez</b></h1>
+    <p>Senior Data Analyst en Madrid, especializada en automatización y reporting financiero. Convierto procesos manuales en flujos de datos fiables con SQL Server, Python y ETL.</p>
+    <div class="acciones">
+      <a class="btn principal" href="#contacto">Contactar</a>
+      
+      <a class="btn" href="CV-Erimar-Rodriguez-Senior-Data-Analyst.pdf">Descargar CV</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  
+  <section id="sobre-mi" class="reveal">
+    <h2>Sobre <b>mí</b></h2>
+    <p style="max-width:680px">Senior Data Analyst con más de 20 años trabajando con datos y más de 10 especializados en análisis, modelado y automatización de procesos de datos. Me especializo en convertir datos complejos en información útil: desde la extracción y transformación hasta el reporting final que llega a quienes toman decisiones. Actualmente diseño soluciones de datos de punta a punta para dirección en AHORA Asset Management (Madrid).</p>
+    <div class="cifras" style="margin-top:24px">
+      <div class="cifra"><strong>20+</strong><span>años trabajando con datos</span></div>
+      <div class="cifra"><strong>End-to-end</strong><span>extracción, transformación, validación y entrega</span></div>
+      <div class="cifra"><strong>BI</strong><span>reporting, coordinación y calidad de datos</span></div>
+      <div class="cifra"><strong>3 países</strong><span>Venezuela, Argentina y España</span></div>
+    </div>
+  </section>
+
+  
+  <section id="proyectos" class="reveal">
+    <h2>Proyectos <b>destacados</b></h2>
+
+    <article class="tarjeta">
+      <h3>Automatización de reporting semanal multiárea</h3>
+
+      <h4>Problema</h4>
+      <p>Un proceso semanal de reporting multiárea se realizaba de forma manual: consultas SQL, descarga de archivos, tablas auxiliares, mediciones y distribución de reportes.</p>
+
+      <h4>Solución</h4>
+      <p>Un pipeline de punta a punta con Python y MariaDB que descarga los datos, crea tablas auxiliares, calcula las mediciones, valida y genera los reportes. Siguiente fase: ejecución desatendida con el Programador de tareas de Windows, que deja los correos como borradores en Outlook para una revisión final antes del envío.</p>
+
+      <h4>Resultado</h4>
+      <p>Reducción significativa del trabajo manual, con entrega más puntual y validaciones cada vez más automatizadas, manteniendo la revisión humana antes del envío.</p>
+
+      <h4>Flujo del proceso</h4>
+      <ol class="flujo">
+        <li>El Programador de tareas de Windows lanza el proceso de madrugada.</li>
+        <li>Python descarga los archivos por FTP; si falla, registra el error y envía una alerta.</li>
+        <li>Carga en MariaDB y creación de tablas auxiliares.</li>
+        <li>Cálculo de mediciones y validaciones automáticas.</li>
+        <li>Generación de reportes y borradores en Outlook.</li>
+        <li>Revisión humana, visto bueno y envío a cada departamento.</li>
+      </ol>
+      <figure style="margin-top:20px">
+        <img src="diagrama-automatizacion.png" alt="Diagrama antes, proceso automatizado y después" style="width:100%;border-radius:14px;border:1px solid var(--rosa)">
+        <figcaption style="font-size:.85rem;opacity:.75;margin-top:8px">Patrón de automatización: del proceso manual al flujo validado, con revisión humana final.</figcaption>
+      </figure>
+
+      <div class="etiquetas">
+        <span class="etiqueta">Python</span><span class="etiqueta">SQL</span><span class="etiqueta">MariaDB</span><span class="etiqueta">FTP</span><span class="etiqueta">Outlook</span><span class="etiqueta">Windows</span>
+      </div>
+      
+    </article>
+
+    <article class="tarjeta">
+      <h3>Migración de datos y creación del área de BI · UTN</h3>
+      <h4>Problema</h4>
+      <p>La universidad necesitaba migrar un gran volumen de datos académicos desde SQL Server a PostgreSQL, manteniendo la continuidad operativa y la confianza en la información.</p>
+      <h4>Solución</h4>
+      <p>Migración por fases con Pentaho/ETL: mapeo de datos, revisión, limpieza y corrección de inconsistencias, junto con soporte al sistema heredado durante la transición.</p>
+      <h4>Resultado</h4>
+      <p>Información migrada y validada para reporting, y creación de una nueva coordinación de Business Intelligence orientada a transformación de datos, reportes y correcciones post-migración.</p>
+      <div class="etiquetas">
+        <span class="etiqueta">Pentaho / Spoon</span><span class="etiqueta">ETL</span><span class="etiqueta">SQL Server</span><span class="etiqueta">PostgreSQL</span><span class="etiqueta">Calidad de datos</span><span class="etiqueta">BI</span>
+      </div>
+    </article>
+  </section>
+
+  
+  <section id="formacion" class="reveal">
+    <h2>En <b>formación</b></h2>
+    <p style="max-width:680px; margin-bottom:20px">Proyectos propios con datos públicos, en desarrollo, para ampliar mi experiencia en visualización y cuadros de mando.</p>
+
+    <article class="tarjeta">
+      <span class="estado">Próximamente</span>
+      <h3>Calidad del aire en Madrid · Power BI</h3>
+      <p>Dashboard con datos abiertos del Ayuntamiento de Madrid: evolución mensual, días fuera de límite y comparación entre estaciones. Limpieza con Power Query, modelo con tabla de fechas y medidas en DAX.</p>
+      <div class="etiquetas"><span class="etiqueta">Power BI</span><span class="etiqueta">Power Query</span><span class="etiqueta">DAX</span></div>
+      
+    </article>
+
+    <article class="tarjeta">
+      <span class="estado">Próximamente</span>
+      <h3>Paro e inflación por comunidad autónoma · Tableau</h3>
+      <p>Dashboard con datos del INE: mapa de la tasa de paro, evolución del IPC y comunidades por encima y por debajo de la media. Para publicar en Tableau Public.</p>
+      <div class="etiquetas"><span class="etiqueta">Tableau Public</span><span class="etiqueta">INE</span></div>
+      
+    </article>
+  </section>
+
+  <section id="herramientas" class="reveal">
+    <h2>Herramientas y <b>habilidades</b></h2>
+    <div class="filtros" role="group" aria-label="Filtrar herramientas">
+      <button class="activo" data-f="todas">Todas</button>
+      <button data-f="datos">Datos</button>
+      <button data-f="automatizacion">Automatización</button>
+      <button data-f="bi">BI y reporting</button>
+    </div>
+    <div class="herramientas">
+      <span data-c="datos">SQL Server</span>
+      <span data-c="datos">MariaDB</span>
+      <span data-c="datos">Consultas complejas y optimización</span>
+      <span data-c="datos">Stored procedures</span>
+      <span data-c="datos">Migración de datos</span>
+      <span data-c="automatizacion">Python</span>
+      <span data-c="automatizacion">Pipelines ETL</span>
+      <span data-c="automatizacion">Procesos batch y reporting desatendido</span>
+      <span data-c="automatizacion">Pentaho / Spoon</span>
+      <span data-c="automatizacion">Programador de tareas de Windows</span>
+      <span data-c="bi">Power BI: gestión y actualización de dashboards</span>
+      <span data-c="bi">Tableau</span>
+      <span data-c="bi">Excel avanzado: Power Query y macros</span>
+      <span data-c="bi">Reporting financiero y operativo</span>
+      <span data-c="automatizacion">Automatización con apoyo de IA</span>
+    </div>
+  </section>
+
+  
+  <section id="contacto" class="reveal">
+    <h2>Hablemos de <b>datos</b></h2>
+    <p style="margin-bottom:20px">Estoy abierta a oportunidades como analista de datos en Madrid, en modalidad presencial o híbrida.</p>
+    <div class="acciones" style="margin-top:0">
+      <a class="btn principal" href="mailto:erimarr285@gmail.com">Escríbeme</a>
+      <a class="btn" href="https://www.linkedin.com/in/erimar-rodriguez">LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Erimar Rodriguez · Madrid, España</div>
+</footer>
+
+<script>
+// Aparición al hacer scroll
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+}), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Enlace activo en la navegación
+const links = [...document.querySelectorAll('nav a')];
+const nav = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('header[id], section[id]').forEach(s => nav.observe(s));
+
+// Filtros de herramientas
+document.querySelectorAll('.filtros button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filtros button').forEach(x => x.classList.remove('activo'));
+  b.classList.add('activo');
+  document.querySelectorAll('.herramientas span').forEach(s =>
+    s.classList.toggle('oculto', b.dataset.f !== 'todas' && s.dataset.c !== b.dataset.f));
+}));
+</script>
+</body>
+</html>
